@@ -71,7 +71,7 @@ public class Main {
         try {
             Path dir = Path.of("data", "v18");
             Files.createDirectories(dir);
-            Path file = dir.resolve("readings_pr10.txt");
+            Path file = dir.resolve("rЛeadings_pr10.txt");
             if (Files.notExists(file)) {
                 Files.write(file, List.of(
                         "# Файл замеров для практики 10",
