@@ -6,7 +6,6 @@ import java.util.concurrent.*;
 
 public class ConcurrencyService {
 
-    // ЗАДАНИЕ 1: Запуск K потоков печати по M строк через start + join (без пула)
     public void runPrintThreads(String topic, int kThreads, int mLines) throws InterruptedException {
         List<Thread> threads = new ArrayList<>();
 
@@ -28,7 +27,6 @@ public class ConcurrencyService {
         }
     }
 
-    // ЗАДАНИЕ 2: Гонка данных (T потоков по I итераций) для всех трёх версий
     public void runRaceConditionDemo(int tThreads, int iterations) throws InterruptedException {
         int expected = tThreads * iterations;
 
@@ -67,7 +65,6 @@ public class ConcurrencyService {
         }
     }
 
-    // ЗАДАНИЕ 3: Параллельный подсчёт простых чисел в [1; N] на S сегментах через fixed(4) и Future
     public long countPrimesParallel(int poolSize, int maxN, int segments)
             throws InterruptedException, ExecutionException {
 

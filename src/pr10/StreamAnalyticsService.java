@@ -13,7 +13,7 @@ import java.util.stream.Stream;
 
 public class StreamAnalyticsService {
 
-    // Конвейер 1: Фильтр (temp < 0) + map (st) + sort (по алфавиту)
+    // Фильтр (temp < 0) + map (st) + sort (по алфавиту)
     public List<String> getFrostStationsSorted(List<Reading> readings) {
         return readings.stream()
                 .filter(r -> r.getTemp() < 0)
@@ -22,7 +22,7 @@ public class StreamAnalyticsService {
                 .toList();
     }
 
-    // Конвейер 2: Агрегат (средняя температура по всем замерам)
+    // Агрегат (средняя температура по всем замерам)
     public double calculateAverageTemp(List<Reading> readings) {
         return readings.stream()
                 .mapToDouble(Reading::getTemp)
@@ -30,19 +30,19 @@ public class StreamAnalyticsService {
                 .orElse(0.0);
     }
 
-    // Конвейер 3а: anyMatch (есть ли хотя бы один замер с температурой ниже -20°C)
+    // anyMatch (есть ли хотя бы один замер с температурой ниже -20°C)
     public boolean hasSevereFrost(List<Reading> readings) {
         return readings.stream()
                 .anyMatch(r -> r.getTemp() < -20.0);
     }
 
-    // Конвейер 3б: allMatch (все ли замеры имеют корректную влажность от 0 до 100%)
+    // allMatch (все ли замеры имеют корректную влажность от 0 до 100%)
     public boolean areAllHumiditiesValid(List<Reading> readings) {
         return readings.stream()
                 .allMatch(r -> r.getHum() >= 0 && r.getHum() <= 100);
     }
 
-    // Группировка (groupingBy) по полю st
+    // Группировка (groupingBy) по станции
     public Map<String, List<Reading>> groupByStation(List<Reading> readings) {
         return readings.stream()
                 .collect(Collectors.groupingBy(Reading::getSt));
@@ -57,7 +57,7 @@ public class StreamAnalyticsService {
                 .min(Comparator.comparingDouble(Reading::getTemp));
     }
 
-    // Задача на java.time — ZonedDateTime зоны варианта (Хабаровск / Владивосток)
+    // ZonedDateTime зоны варианта (Хабаровск)
     public String getZonedReportInfo(String zoneName) {
         ZoneId zoneId = ZoneId.of(zoneName);
         ZonedDateTime localZoned = ZonedDateTime.now(zoneId);
